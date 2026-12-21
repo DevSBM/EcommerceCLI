@@ -220,7 +220,7 @@ Some of the exceptions include:
 
    `com.shopcli.ecommerce.main`
 
-6. Open the main application class.
+6. Open the EcommerceApplication class.
 
 7. Run the class as a Java Application.
 
