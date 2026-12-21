@@ -1,0 +1,23 @@
+package com.shopcli.ecommerce.enums;
+
+public enum ProductCategory {
+    ELECTRONICS,
+    CLOTHING,
+    ACCESSORIES,
+    FOOTWEAR,
+    HOME_AND_KITCHEN,
+    FURNITURE,
+    BOOKS,
+    BEAUTY_AND_PERSONAL_CARE,
+    HEALTH_AND_WELLNESS,
+    SPORTS_AND_OUTDOORS,
+    GROCERY,
+    FOOD_AND_BEVERAGES,
+    JEWELLERY,
+    AUTOMOTIVE,
+    OFFICE_SUPPLIES,
+    PET_SUPPLIES,
+    MUSICAL_INSTRUMENTS,
+    BABY_PRODUCTS,
+    OTHER
+}
