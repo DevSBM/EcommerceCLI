@@ -72,7 +72,7 @@ public class ProductRepository {
 		List<Product> result = new ArrayList<Product>();
 		
 		for(Product p: productsMap.values()) {
-			if(p.getCategory().toLowerCase().equals(category)) {
+			if(p.getCategory().toLowerCase().equals(category.toLowerCase())) {
 				result.add(p);
 			}
 		}
@@ -84,7 +84,7 @@ public class ProductRepository {
 		List<Product> result = new ArrayList<Product>();
 		
 		for(Product p: productsMap.values()) {
-			if(p.getProductName().toLowerCase().contains(name)) {
+			if(p.getProductName().toLowerCase().contains(name.toLowerCase())) {
 				result.add(p);
 			}
 		}
@@ -96,7 +96,7 @@ public class ProductRepository {
 		List<Product> result = new ArrayList<Product>();
 		
 		for(Product p: productsMap.values()) {
-			if(p.getBrand().toLowerCase().contains(name)) {
+			if(p.getBrand().toLowerCase().equals(name.toLowerCase())) {
 				result.add(p);
 			}
 		}
