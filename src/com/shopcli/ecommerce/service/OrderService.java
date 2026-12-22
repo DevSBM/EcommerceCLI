@@ -40,14 +40,14 @@ public class OrderService {
 			
 			Customer c =  customerService.getCustomerById(customerId);
 			if(c==null) {
-				System.out.println("Customer not found. Order is not placed.");
+				System.err.println("Customer not found. Order is not placed.");
 				return null;
 			}
 			
 			List<CartItem> cartItems = c.getCustomerCart().getCartItems();
 	        // Check if cart is empty
 	        if (cartItems == null || cartItems.isEmpty()) {
-	            System.out.println("Your cart is empty. Cannot place order.");
+	            System.err.println("Your cart is empty. Cannot place order.");
 	            return null;
 	        }
 
@@ -64,8 +64,8 @@ public class OrderService {
 	        			throw new InsufficientStockException(p);
 	        		}
 				} catch (Exception e) {
-					System.out.println(e.getMessage());
-					System.out.println("Cannot place order. Returning...");
+					System.err.println(e.getMessage());
+					System.err.println("Cannot place order. Returning...");
 					return null;
 				}
 	        }
@@ -76,8 +76,8 @@ public class OrderService {
 	        		Product p = productService.getProductById(item.getProductId());
 	        		p.setQuantity(p.getQuantity()-item.getQuantity());
 				} catch (Exception e) {
-					System.out.println(e.getMessage());
-					System.out.println("Cannot place order. Returning...");
+					System.err.println(e.getMessage());
+					System.err.println("Cannot place order. Returning...");
 					return null;
 				}
 	        }

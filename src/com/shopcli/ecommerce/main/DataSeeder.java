@@ -13,13 +13,13 @@ public class DataSeeder {
         // Seed Products
         Product[] products = {
             new Product(1, "iPhone 15", "Electronics",
-                    "Apple", 69999.00, 10),
+                    "Apple", 69999.00, 6),
 
             new Product(2, "Galaxy S24", "Electronics",
                     "Samsung", 74999.00, 15),
 
             new Product(3, "MacBook Air M2", "Laptops",
-                    "Apple", 99999.00, 5),
+                    "Apple", 99999.00, 0),
 
             new Product(4, "Sony WH-1000XM5", "Accessories",
                     "Sony", 29999.00, 8),

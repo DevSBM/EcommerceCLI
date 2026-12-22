@@ -18,16 +18,25 @@ import com.shopcli.ecommerce.repository.ProductRepository;
 //20. Clear the cart (Done)
 
 public class CartService {
-	CustomerRepository customerRepository;
-	ProductRepository productRepository;
+	private CustomerRepository customerRepository;
+	private ProductRepository productRepository;
+	private ProductService productService;
 	
 	public CartService() {
 		customerRepository = new CustomerRepository();
 		productRepository = new ProductRepository();
+		productService = new ProductService();
 	}
 	
 	public void addToCart(int customerId,int productId) {
 		try {
+//        	Check if product is in stock
+			Product productToAdd = productService.getProductById(productId);
+			if((productToAdd==null) || (productToAdd.getQuantity()<=0)) {
+				System.err.println("Product you are trying to add is out of stock!");
+				return;
+			}
+			
 			Cart cart = getCartForCustomer(customerId);
 			
 			
@@ -40,7 +49,7 @@ public class CartService {
 			for (CartItem item : cart.getCartItems()) {
 
 	            if (item.getProductId() == productId) {
-	                
+
 	                item.setQuantity(item.getQuantity()+1);
 
 	                System.out.println("Product quantity updated.");
@@ -75,6 +84,7 @@ public class CartService {
 
 	            if (item.getProductId() == productId) {
 	                
+//	            	To-Do: Check if product is in stock
 	                item.setQuantity(item.getQuantity()+1);
 
 	                System.out.println("Product quantity updated.");

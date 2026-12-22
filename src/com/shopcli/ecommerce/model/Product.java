@@ -9,10 +9,10 @@ public class Product {
             String brand, double price, int quantity) {
 		super();
 		this.id = id;
-		this.quantity = quantity;
 		this.productName = productName;
 		this.category = category;
 		this.brand = brand;
+		this.quantity = quantity;
 		this.price = price;
 	}
 	

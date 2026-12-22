@@ -43,6 +43,16 @@ public class CustomerRepository {
 		return existingCustomer;
 	}
 	
+	public Customer getCustomerByEmail(String email) {
+		for(Customer c: customersMap.values()) {
+			if(c.getEmail().trim().equals(email.trim())) {
+				return c;
+			}
+		}
+		
+		return null;
+	}
+	
 	public void updateCusomerAddress(Customer c, String newAddress) throws CustomerNotFoundException {
 		Customer existingCustomer = customersMap.get(c.getCustomerId());
 		

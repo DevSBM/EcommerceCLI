@@ -61,6 +61,10 @@ public class CustomerService {
 		return null;
 	}
 	
+	public Customer getCustomerByEmail(String email) {
+		return customerRepository.getCustomerByEmail(email);
+	}
+	
 	public void updateCustomerAddress(int customerId,String newCustomerAddress) {
 		
 		try {			
