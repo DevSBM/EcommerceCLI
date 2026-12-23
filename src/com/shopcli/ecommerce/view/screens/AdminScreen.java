@@ -12,6 +12,7 @@ import com.shopcli.ecommerce.service.ProductService;
 import com.shopcli.ecommerce.view.forms.product.AddProductForm;
 import com.shopcli.ecommerce.view.forms.product.DeleteProductForm;
 import com.shopcli.ecommerce.view.screens.product.SearchProductsScreen;
+import com.shopcli.ecommerce.view.screens.product.UpdateProductScreen;
 
 public class AdminScreen implements Screen {
 
@@ -76,7 +77,7 @@ public class AdminScreen implements Screen {
                 return new SearchProductsScreen(scanner, this);
 
             case "4":
-                return this;
+                return new UpdateProductScreen(scanner,productService, this);
 
             case "5":
                 {

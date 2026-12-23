@@ -44,6 +44,36 @@ public class ProductRepository {
 		}
 	}
 	
+	public void updateProductName(Product p,String newName) throws ProductNotFoundException {
+		Product existingProduct = productsMap.get(p.getProductId());
+		if(existingProduct!=null) {
+			existingProduct.setProductName(newName);
+		}
+		else {
+			throw new ProductNotFoundException();
+		}
+	}
+	
+	public void updateProductBrand(Product p,String newBrandName) throws ProductNotFoundException {
+		Product existingProduct = productsMap.get(p.getProductId());
+		if(existingProduct!=null) {
+			existingProduct.setBrand(newBrandName);
+		}
+		else {
+			throw new ProductNotFoundException();
+		}
+	}
+	
+	public void updateProductCategory(Product p,String newCategory) throws ProductNotFoundException {
+		Product existingProduct = productsMap.get(p.getProductId());
+		if(existingProduct!=null) {
+			existingProduct.setCategory(newCategory);
+		}
+		else {
+			throw new ProductNotFoundException();
+		}
+	}
+	
 	public void updateProductPrice(Product p,double newPrice) throws ProductNotFoundException {
 		Product existingProduct = productsMap.get(p.getProductId());
 		if(existingProduct!=null) {

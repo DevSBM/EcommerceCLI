@@ -104,10 +104,37 @@ public class ProductService {
 		return result;
 	}
 	
+	public void updateProductName(Product product, String name) {
+		try {
+			productRepository.updateProductName(product, name);
+			System.out.println("Product name updated successfully!");
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+	}
+	
+	public void updateProductBrand(Product product, String newBrandName) {
+		try {
+			productRepository.updateProductBrand(product, newBrandName);
+			System.out.println("Product brand updated successfully!");
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+	}
+	
+	public void updateProductCategory(Product product, String category) {
+		try {
+			productRepository.updateProductCategory(product, category);
+			System.out.println("Product category updated successfully!");
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+	}
+	
 	public void updateProductPrice(Product product, double price) {
 		try {
 			productRepository.updateProductPrice(product, price);
-			System.out.println("Product Price Updated!!");
+			System.out.println("Product price updated successfully!");
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 		}
@@ -116,7 +143,7 @@ public class ProductService {
 	public void updateProductQuantity(Product product, int quantity) {
 		try {
 			productRepository.updateProductQuantity(product, quantity);
-			System.out.println("Product Quantity Updated!!");
+			System.out.println("Product quantity updated successfully!");
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 		}
