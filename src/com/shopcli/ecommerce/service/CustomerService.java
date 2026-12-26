@@ -12,14 +12,20 @@ import com.shopcli.ecommerce.repository.CustomerRepository;
 //12. Update customer address.
 //13. View all customers.
 
+
+//	Handles customer-related operations
 public class CustomerService {
 	private CustomerRepository customerRepository = new CustomerRepository();
 	
+	
+	// Registers a new customer.
 	public void registerCustomer(Customer c) {
 		customerRepository.addCustomer(c);
 		System.out.println(c);
 		System.out.println("Customer Registered");
 	}
+	
+	// Displays the details of a customer using their ID.
 	public void viewCustomerDetails(int customerId) {
 		try {			
 			System.out.println(customerRepository.getCustomerById(customerId).toString());
@@ -28,6 +34,8 @@ public class CustomerService {
 		}
 	}
 	
+	
+	// Displays details of all registered customers.
 	public void viewAllCustomers() {
 		System.out.println("------------- ALL CUSTOMERS -------------");
 		try {			
@@ -40,6 +48,8 @@ public class CustomerService {
 		}
 	}
 	
+	
+	// Searches for a customer by ID and returns the result.
 	public Customer searchCustomerById(int customerId) {
 		try {			
 			Customer existingCustomer = customerRepository.getCustomerById(customerId);
@@ -51,6 +61,8 @@ public class CustomerService {
 		return null;
 	}
 	
+	
+	// Returns a customer without printing their details.
 	public Customer getCustomerById(int customerId) {
 		try {			
 			Customer existingCustomer = customerRepository.getCustomerById(customerId);
@@ -61,10 +73,14 @@ public class CustomerService {
 		return null;
 	}
 	
+	
+	// Finds a customer using their email address.
 	public Customer getCustomerByEmail(String email) {
 		return customerRepository.getCustomerByEmail(email);
 	}
 	
+	
+	// Updates the address of an existing customer.
 	public void updateCustomerAddress(int customerId,String newCustomerAddress) {
 		
 		try {			

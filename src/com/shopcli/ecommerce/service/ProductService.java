@@ -19,6 +19,8 @@ import com.shopcli.ecommerce.repository.ProductRepository;
 //7. Update product quantity.
 //8. Delete a product
 
+
+//	Handles product-related operations
 public class ProductService {
 	private ProductRepository productRepository;
 	
@@ -27,21 +29,26 @@ public class ProductService {
 		this.productRepository = new ProductRepository();
 	}
 
+	// Adds a new product to the store.
 	public void addProduct(Product product) {
 		productRepository.addProduct(product);
 		System.out.println(product.toString());
 		System.out.println("New product is added!!");
 	}
 	
+	// Returns all available products.
 	public List<Product> getAllProducts() {
 		return productRepository.getAllProducts();
 	}
 	
+	// Finds a product using its ID.
 	public Product getProductById(int productId) throws ProductNotFoundException {
 		Product p = productRepository.getProductById(productId);
 		return p;
 	}
 	
+	
+	// Searches for products based on the selected field.
 	public List<Product> searchProducts(SearchProductBy type,String value) {
 		List<Product> result = new ArrayList<>();
 		
@@ -90,6 +97,8 @@ public class ProductService {
 		return result;
 	}
 	
+	
+	// Displays the given list of products.
 	public void printProducts(List<Product> products) {
 		for(Product p: products) {
 			System.out.println(p);
@@ -97,6 +106,7 @@ public class ProductService {
 	}
 	
 	
+	// Finds products within the given price range.
 	public List<Product> searchProductsByPriceRange(int startPrice,int endPrice) {
 		List<Product> result = productRepository.getProductsInRange(startPrice, endPrice);
 		printProducts(result);
@@ -104,6 +114,7 @@ public class ProductService {
 		return result;
 	}
 	
+	// Updates the name of an existing product.
 	public void updateProductName(Product product, String name) {
 		try {
 			productRepository.updateProductName(product, name);
@@ -113,6 +124,7 @@ public class ProductService {
 		}
 	}
 	
+	// Updates the brand of an existing product.
 	public void updateProductBrand(Product product, String newBrandName) {
 		try {
 			productRepository.updateProductBrand(product, newBrandName);
@@ -122,6 +134,7 @@ public class ProductService {
 		}
 	}
 	
+	// Changes the category of an existing product.
 	public void updateProductCategory(Product product, String category) {
 		try {
 			productRepository.updateProductCategory(product, category);
@@ -131,6 +144,7 @@ public class ProductService {
 		}
 	}
 	
+	// Updates the price of an existing product.
 	public void updateProductPrice(Product product, double price) {
 		try {
 			productRepository.updateProductPrice(product, price);
@@ -140,6 +154,7 @@ public class ProductService {
 		}
 	}
 	
+	// Updates the available quantity of a product.
 	public void updateProductQuantity(Product product, int quantity) {
 		try {
 			productRepository.updateProductQuantity(product, quantity);
@@ -149,6 +164,7 @@ public class ProductService {
 		}
 	}
 	
+	// Removes a product using its ID.
 	public void deleteProduct(int productId) {
 		try {
 			Product p = productRepository.getProductById(productId);

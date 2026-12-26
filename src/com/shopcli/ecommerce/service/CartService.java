@@ -17,6 +17,8 @@ import com.shopcli.ecommerce.repository.ProductRepository;
 //19. Calculate the total cart value. (Done)
 //20. Clear the cart (Done)
 
+
+//Handles all cart-related operations for customers.
 public class CartService {
 	private CustomerRepository customerRepository;
 	private ProductRepository productRepository;
@@ -28,6 +30,8 @@ public class CartService {
 		productService = new ProductService();
 	}
 	
+	
+	// Adds a product to the customer's cart.
 	public void addToCart(int customerId,int productId) {
 		try {
 //        	Check if product is in stock
@@ -40,12 +44,8 @@ public class CartService {
 			Cart cart = getCartForCustomer(customerId);
 			
 			
-			/**
-			 * If the product already exists we will increase
-			 * the quantity of the product item by 1 
-			 * otherwise we will add the item to the cart
-			 * **/
-			
+			// Increases the quantity if the product is already in the cart.
+			// Otherwise, adds it as a new cart item.
 			for (CartItem item : cart.getCartItems()) {
 
 	            if (item.getProductId() == productId) {
@@ -69,6 +69,8 @@ public class CartService {
 		
 	}
 	
+	
+	// Increases the quantity of an existing cart item.
 	public void increaseQuantity(int customerId,int productId) {
 		try {
 			Cart cart = getCartForCustomer(customerId);
@@ -98,6 +100,8 @@ public class CartService {
 		
 	}
 	
+	
+	// Decreases the quantity and removes the item if it reaches zero.
 	public void decreaseQuantity(int customerId,int productId) {
 		try {
 			Cart cart = getCartForCustomer(customerId);
@@ -129,6 +133,7 @@ public class CartService {
 		
 	}
 
+	// Removes a specific product from the customer's cart.
 	public void removeCartItem(int customerId,int productId) {
 		try {
 			Cart cart = getCartForCustomer(customerId);
@@ -145,6 +150,7 @@ public class CartService {
 		
 	}
 	
+	// Removes all items from the customer's cart.
 	public void clearCartItems(int customerId) {
 		try {
 			Cart cart = getCartForCustomer(customerId);
@@ -157,6 +163,8 @@ public class CartService {
 		}
 	}
 	
+	
+	// Calculates and displays the total value of the cart.
 	public void calculateTotalCartValue(int customerId) {
 		try {
 			Cart cart = getCartForCustomer(customerId);
@@ -177,6 +185,7 @@ public class CartService {
 		}
 	}
 	
+	// Displays cart items along with their prices and total value.
 	public void viewCartForCustomer(int customerId) {
 		try {
 			Cart cart = getCartForCustomer(customerId);
@@ -219,7 +228,7 @@ public class CartService {
 	}
 
 
-	
+	// Returns the cart belonging to the given customer.
 	public Cart getCartForCustomer(int customerId) throws CustomerNotFoundException {
 		Customer customer = customerRepository.getCustomerById(customerId);
 		Cart cart = customer.getCustomerCart();

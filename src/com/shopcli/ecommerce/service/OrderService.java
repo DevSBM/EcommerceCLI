@@ -19,6 +19,8 @@ import com.shopcli.ecommerce.repository.OrderRepository;
 //25. View all orders of a customer.
 //26. Cancel an order
 
+
+//	Handles order placement, tracking, and cancellation.
 public class OrderService {
 	private CustomerService customerService;
 	private ProductService productService;
@@ -28,6 +30,8 @@ public class OrderService {
 	
 	private static int ORDER_COUNTER = 0;
 	
+	
+	// Initializes the services and order repository.
 	public OrderService() {
 		customerService = new CustomerService();
 		productService = new ProductService();
@@ -36,6 +40,8 @@ public class OrderService {
 		cartService = new CartService();
 	}
 	
+	
+	// Places an order after checking product availability.
 	public Order placeOrder(int customerId) {
 			
 			Customer c =  customerService.getCustomerById(customerId);
@@ -51,7 +57,7 @@ public class OrderService {
 	            return null;
 	        }
 
-	        // Calculate total amount
+	        // Calculates the total order amount.
 	        double totalAmount = 0;
 
 	        for (CartItem item : cartItems) {
@@ -82,9 +88,10 @@ public class OrderService {
 				}
 	        }
 	        
+	        // Generates a unique order ID.
 	        ORDER_COUNTER++;
 
-	        // Create order
+	        // Creates the order with its details.
 	        Order order = new Order(
 	                ORDER_COUNTER,
 	                customerId,
@@ -94,18 +101,20 @@ public class OrderService {
 	                LocalDate.now()
 	        );
 
-	        // Saving order
+	        // Saving the order in repository
 	        orderRepository.addOrder(order);
 	        System.out.println("Order placed successfully!");
 	        System.out.println("Order ID: " + order.getOrderId());
 	        System.out.println("Total Amount: " + order.getTotalAmount());
 	        
-//	        Clearing the cart for user
+	        // Clears the customer's cart after placing the order.
 	        cartService.clearCartItems(customerId);
 
 	        return order;
 	    }
 	
+	
+	// Displays all orders placed by a customer.
 	public List<Order> viewAllOrderByCustomer(int customerId) {
 		Customer c =  customerService.getCustomerById(customerId);
 		if(c==null) {
@@ -122,10 +131,12 @@ public class OrderService {
 		return customerOrders;
 	}
 	
+	// Returns all orders in the system.
 	public List<Order> getAllOrders(){
 		return orderRepository.getOrders();
 	}
 	
+	// Cancels an order by updating its status.
 	public void cancelOrder(int orderId) {
 		orderRepository.updateStatusForOrder(orderId, OrderStatus.CANCELLED);
 	}
